@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "serious-port-scanner"
+version = "0.4.0"
+description = "Scalable TCP/UDP port scanner with thread/async engines"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "Port Scanner Team" }]
+
+[project.optional-dependencies]
+dev = [
+  "black>=24.0.0",
+  "mypy>=1.10.0",
+  "ruff>=0.6.0",
+]
+
+[project.scripts]
+portscanner = "portscanner.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["portscanner*"]
+
+[tool.black]
+line-length = 88
+target-version = ["py39"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.9"
+warn_unused_configs = true
+ignore_missing_imports = true
+check_untyped_defs = true
+exclude = ["tests/"]
